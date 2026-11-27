@@ -66,3 +66,7 @@ group :test do
 end
  # Devise
   gem "devise"
+
+  gem 'enum_help'
+
+  gem 'ransack'

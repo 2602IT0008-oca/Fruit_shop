@@ -22,10 +22,21 @@
         <% else %>
           <li><%= link_to "サインアップ", new_user_registration_path %></li>
           <li><%= link_to "ログイン", new_user_session_path %></li>
+          <li><%= link_to "トップページ", root_path %></li>
         <% end %>
+
+        <% if !user_signed_in? %>
+        <li><%= link_to "セッションカート", carts_path %></li>
+        <% elsif user_signed_in? && !current_user.admin_flg?  %><li>
+        <%= link_to "ユーザーカート", cart_path(current_user.cart) %></li>
+        <% end %>
+        
       </ul>
     </nav>
   </header>
 
+   <%= render "layouts/flash" %>
   <%= yield %>
-</body>
+   <%= render "layouts/viewed_products" %> <!-- 追加 -->
+  </body>
+</html>
